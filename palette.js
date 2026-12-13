@@ -1,0 +1,6 @@
+const WBA_GLOBAL=[["1000 年以前",1000,"#67001f"],["1000–1499",1500,"#980026"],["1500–1699",1700,"#b2182b"],["1700–1799",1800,"#d73027"],["1800–1849",1850,"#ef573b"],["1850–1899",1900,"#fc8d59"],["1900–1918",1919,"#fdae61"],["1919–1945",1946,"#fee090"],["1946–1959",1960,"#ffffbf"],["1960–1979",1980,"#d1e5f0"],["1980–1999",2000,"#92c5de"],["2000–2009",2010,"#67a9cf"],["2010–2019",2020,"#4393c3"],["2020–2029",2030,"#2166ac"],["2030 年起",99999,"#053061"],["區間跨級／無法精確分類",99999,"#938577"],["年代不明",99999,"#555555"]]; WBA_GLOBAL[14][1]=Infinity;
+const WBA_MODE=new URLSearchParams(location.search).get('mode')==='local'?'local':'global';
+function wbaBand(lo,hi){if(lo==null)return 16;const a=WBA_GLOBAL.slice(0,15).findIndex(c=>lo<c[1]),b=WBA_GLOBAL.slice(0,15).findIndex(c=>hi<c[1]);return a>=0&&a===b?a:15;}
+function wbaNative(label,lo,hi){const k=wbaBand(lo,hi);return WBA_MODE==='local'?label:WBA_GLOBAL[k][0]+'（'+label+'）';}
+function wbaColor(original,lo,hi){return WBA_MODE==='local'?original:WBA_GLOBAL[wbaBand(lo,hi)][2];}
+async function wbaRead(parts){const buffers=[];for(const p of parts){const r=await fetch(p);if(!r.ok)throw Error('HTTP '+r.status+' '+p);buffers.push(await r.arrayBuffer());}return new Uint8Array(await new Blob(buffers).arrayBuffer());}
