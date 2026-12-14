@@ -1,0 +1,46 @@
+{
+  "origin": [
+    200000,
+    5000000
+  ],
+  "q": 10,
+  "bounds": [
+    290245,
+    592132,
+    477778,
+    816559
+  ],
+  "counts": [
+    66,
+    602,
+    10540,
+    2788,
+    15258,
+    15901,
+    8955,
+    8330,
+    4222,
+    1891,
+    1017,
+    336
+  ],
+  "stats": {
+    "source_records": 69911,
+    "different_valid_begin_end": 7159,
+    "missing_begin": 341,
+    "end_only": 3,
+    "mapped": 69906,
+    "degenerate_ring": 7,
+    "no_geometry": 5
+  },
+  "condition": {
+    "functional": 68770,
+    "declined": 790,
+    "-": 331,
+    "ruin": 20
+  },
+  "year_min": 1000,
+  "year_max": 2026,
+  "source_date": "2026-08-21",
+  "cells": 212
+}
